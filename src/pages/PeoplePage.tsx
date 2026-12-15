@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AssignDialog from "../components/manage/AssignDialog";
 import { Alert, Async, Card, Check, Dialog, Empty, Icon, PageHead, SelectField, TextField, useToast } from "../components/ui";
 import { useLoad } from "../hooks/useLoad";
 import { api, errMsg } from "../lib/api";
@@ -41,6 +42,7 @@ export default function PeoplePage() {
 
 function People({ users, isAdmin, meId, reload }: { users: DirectoryUser[]; isAdmin: boolean; meId: string; reload: () => Promise<void> }) {
   const [editing, setEditing] = useState<DirectoryUser | null>(null);
+  const [assigning, setAssigning] = useState<DirectoryUser | null>(null);
   const [filter, setFilter] = useState("all");
   const shown = users.filter((u) => filter === "all" || u.role === filter);
   return (
@@ -54,12 +56,13 @@ function People({ users, isAdmin, meId, reload }: { users: DirectoryUser[]; isAd
           </div>
         }
       >
+        <p className="hint" style={{ marginTop: 0 }}>Scorekeepers are assigned to matches, captains to teams, committee members to a tournament - use Assign on a row.</p>
         {shown.length === 0 ? (
           <Empty title="No one here yet">Add a scorekeeper, committee member or captain with the form above.</Empty>
         ) : (
           <div className="table-wrap">
             <table className="stackable">
-              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th>{isAdmin && <th><span className="sr-only">Actions</span></th>}</tr></thead>
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
               <tbody>
                 {shown.map((u) => (
                   <tr key={u.id}>
@@ -67,7 +70,12 @@ function People({ users, isAdmin, meId, reload }: { users: DirectoryUser[]; isAd
                     <td data-label="Email">{u.email}</td>
                     <td data-label="Role">{ROLE_LABEL[u.role]}</td>
                     <td data-label="Status">{u.disabled ? <span className="tag tag--done"><Icon name="lock" />Disabled</span> : <span className="tag tag--ok"><Icon name="check" />Active</span>}</td>
-                    {isAdmin && <td data-label="Actions"><button className="btn btn-secondary btn-sm" onClick={() => setEditing(u)} aria-label={`Edit ${u.name}`}>Edit</button></td>}
+                    <td data-label="Actions">
+                      <div className="row-actions">
+                        {u.role !== "admin" && !u.disabled && <button className="btn btn-secondary btn-sm" onClick={() => setAssigning(u)} aria-label={`Assign ${u.name} to a tournament`}>Assign to a tournament</button>}
+                        {isAdmin && <button className="btn btn-secondary btn-sm" onClick={() => setEditing(u)} aria-label={`Edit ${u.name}`}>Edit</button>}
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -75,6 +83,7 @@ function People({ users, isAdmin, meId, reload }: { users: DirectoryUser[]; isAd
           </div>
         )}
       </Card>
+      {assigning && <AssignDialog person={assigning} people={users} onClose={() => setAssigning(null)} />}
       {editing && <EditUser user={editing} self={editing.id === meId} onClose={() => setEditing(null)} onDone={async () => { setEditing(null); await reload(); }} />}
     </div>
   );

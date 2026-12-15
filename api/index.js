@@ -53674,6 +53674,7 @@ __export(storage_exports, {
   listKeys: () => listKeys,
   readJson: () => readJson,
   storageMode: () => storageMode,
+  strongEtag: () => strongEtag,
   updateJson: () => updateJson,
   writeJson: () => writeJson
 });
@@ -53701,7 +53702,7 @@ async function readJson(p) {
   const res = await get(k, { access: "private", useCache: false });
   if (!res || res.statusCode !== 200) return null;
   const text = await new Response(res.stream).text();
-  return { data: JSON.parse(text), etag: res.blob.etag };
+  return { data: JSON.parse(text), etag: strongEtag(res.blob.etag) };
 }
 async function writeJson(p, data, opts = {}) {
   const k = key(p);
@@ -53731,7 +53732,7 @@ async function writeJson(p, data, opts = {}) {
       contentType: "application/json",
       addRandomSuffix: false,
       allowOverwrite: !opts.createOnly,
-      ...opts.ifMatch ? { ifMatch: opts.ifMatch } : {}
+      ...opts.ifMatch ? { ifMatch: strongEtag(opts.ifMatch) } : {}
     });
     return { etag: r.etag ?? null };
   } catch (e) {
@@ -53798,7 +53799,7 @@ async function updateJson(p, mutate, opts = {}) {
     }
   }
 }
-var import_node_crypto6, import_node_fs, import_node_path, ConflictError, PREFIX, key, useLocal, storageMode, LOCAL_ROOT, localFile, etagOf, locks;
+var import_node_crypto6, import_node_fs, import_node_path, ConflictError, PREFIX, key, useLocal, storageMode, LOCAL_ROOT, localFile, etagOf, locks, strongEtag;
 var init_storage = __esm({
   "server/storage.ts"() {
     "use strict";
@@ -53830,6 +53831,7 @@ var init_storage = __esm({
     };
     etagOf = (text) => (0, import_node_crypto6.createHash)("sha1").update(text).digest("hex");
     locks = /* @__PURE__ */ new Map();
+    strongEtag = (e) => e ? e.replace(/^W\//, "") : null;
   }
 });
 

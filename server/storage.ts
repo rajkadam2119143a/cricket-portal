@@ -59,6 +59,12 @@ async function withLock<T>(file: string, fn: () => Promise<T>): Promise<T> {
   }
 }
 
+/**
+ * Blob serves reads through a CDN that may mark the ETag as weak (W/"abc"), but conditional writes (ifMatch)
+ * only accept the strong form ("abc"). Strip the weak prefix so the value we read can be sent back unchanged.
+ */
+export const strongEtag = (e: string | null | undefined) => (e ? e.replace(/^W\//, "") : null);
+
 export async function readJson<T>(p: string): Promise<Stored<T> | null> {
   const k = key(p);
   if (useLocal()) {
@@ -73,7 +79,7 @@ export async function readJson<T>(p: string): Promise<Stored<T> | null> {
   const res = await get(k, { access: "private", useCache: false });
   if (!res || res.statusCode !== 200) return null;
   const text = await new Response(res.stream).text();
-  return { data: JSON.parse(text) as T, etag: res.blob.etag };
+  return { data: JSON.parse(text) as T, etag: strongEtag(res.blob.etag) };
 }
 
 export interface WriteOpts {
@@ -111,7 +117,7 @@ export async function writeJson(p: string, data: unknown, opts: WriteOpts = {}):
       contentType: "application/json",
       addRandomSuffix: false,
       allowOverwrite: !opts.createOnly,
-      ...(opts.ifMatch ? { ifMatch: opts.ifMatch } : {}),
+      ...(opts.ifMatch ? { ifMatch: strongEtag(opts.ifMatch) as string } : {}),
     });
     return { etag: r.etag ?? null };
   } catch (e) {

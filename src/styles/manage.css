@@ -65,3 +65,10 @@ textarea.csv-box { min-height: calc(var(--space-xxxl) * 2); font-family: var(--f
 /* ---- Match operations --------------------------------------------------------------------- */
 .row-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); justify-content: flex-end; }
 .inline-select { min-width: calc(var(--space-xxxl) * 2); }
+
+/* ---- Assign dialog ------------------------------------------------------------------------- */
+.assign-list { list-style: none; padding: 0; margin: 0; }
+.assign-list > li { padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-grey-200); }
+.assign-list > li:last-child { border-bottom: 0; }
+.assign-list .hint { display: block; }
+.assign-tools { margin-bottom: var(--space-sm); }
