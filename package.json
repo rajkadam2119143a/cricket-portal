@@ -13,10 +13,12 @@
     "seed": "tsx scripts/seed.mts",
     "blob:smoke": "tsx scripts/blob-smoke.mts"
   },
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "dependencies": {
     "@vercel/blob": "^2.9.0",
-    "jose": "^6.3.1",
+    "jose": "^5.10.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
