@@ -21913,7 +21913,8 @@ function errorResponse(e) {
     return json2({ code: "VALIDATION", message: first ? `${first.path ? first.path + ": " : ""}${first.message}` : "Invalid input.", issues }, 400);
   }
   console.error("Unhandled API error", e);
-  return json2({ code: "SERVER_ERROR", message: "Something went wrong on the server. Please try again." }, 500);
+  const detail = process.env.PORTAL_DEBUG === "1" && e instanceof Error ? ` [debug: ${e.name}: ${e.message.split("\n")[0].slice(0, 240)}]` : "";
+  return json2({ code: "SERVER_ERROR", message: "Something went wrong on the server. Please try again." + detail }, 500);
 }
 async function readBody(req, schema) {
   let raw;

@@ -29,7 +29,10 @@ export function errorResponse(e: unknown): Response {
     return json({ code: "VALIDATION", message: first ? `${first.path ? first.path + ": " : ""}${first.message}` : "Invalid input.", issues }, 400);
   }
   console.error("Unhandled API error", e);
-  return json({ code: "SERVER_ERROR", message: "Something went wrong on the server. Please try again." }, 500);
+  // Opt-in diagnostics: set PORTAL_DEBUG=1 in the environment to see the real cause in the error box.
+  // Leave it unset normally - internal messages should not be shown to visitors.
+  const detail = process.env.PORTAL_DEBUG === "1" && e instanceof Error ? ` [debug: ${e.name}: ${e.message.split("\n")[0].slice(0, 240)}]` : "";
+  return json({ code: "SERVER_ERROR", message: "Something went wrong on the server. Please try again." + detail }, 500);
 }
 
 export async function readBody<T>(req: Request, schema: z.ZodType<T>): Promise<T> {
