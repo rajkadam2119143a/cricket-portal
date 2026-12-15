@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Rulebook editor, committee cases, lifecycle and audit panels.
+   Tokens only (TGIT UI Design System v2.1): no hex colours, custom shadows,
+   off-scale font sizes or non-token spacing. Touch targets >= --space-xxl.
+   ========================================================================== */
+
+.rules { min-width: 0; }
+.rules h2 { margin-bottom: var(--space-sm); }
+
+/* ---- Collapsible sections ----------------------------------------------- */
+.rules-groups { display: grid; gap: var(--space-sm); }
+.rules-group { background: var(--color-white); border: 1px solid var(--color-grey-200); border-radius: var(--radius-md); }
+.rules-group__title { margin: 0; font-size: var(--font-size-h4); line-height: var(--line-height-h4); font-weight: var(--font-weight-h4); }
+.rules-group__btn { display: flex; align-items: center; gap: var(--space-sm); width: 100%; min-height: var(--space-xxl); padding: var(--space-sm) var(--space-md); background: transparent; border: 0; border-radius: var(--radius-md); font: inherit; color: var(--color-grey-900); text-align: left; cursor: pointer; }
+.rules-group__btn:hover { background: var(--color-grey-50); }
+.rules-group__text { flex: 1 1 auto; min-width: 0; display: block; }
+.rules-group__hint { display: block; margin-top: 0; font-weight: var(--font-weight-regular); }
+.rules-group__chev { flex: none; display: inline-flex; }
+.rules-group--open > .rules-group__title .rules-group__chev { transform: rotate(90deg); }
+.rules-group__body { padding: var(--space-md); border-top: 1px solid var(--color-grey-200); min-width: 0; }
+.rules-group .rules-group { background: var(--color-grey-50); }
+
+/* ---- Fields ---------------------------------------------------------------- */
+.rules-checks { background: transparent; min-width: 0; }
+.rules-checks__list { display: grid; grid-template-columns: 1fr; gap: var(--space-xs) var(--space-md); }
+@media (min-width: 720px) { .rules-checks__list { grid-template-columns: repeat(2, 1fr); } }
+.rules-checks__item { align-items: flex-start; }
+.rules-checks__note { display: block; margin-top: 0; }
+.rules-optional { min-width: 0; }
+.rules-optional__title { font-size: var(--font-size-body-small); line-height: var(--line-height-body-small); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-xs); }
+.rules-nested { padding-left: var(--space-md); border-left: var(--space-xs) solid var(--color-tint-primary-blue-2); }
+.rules-cols-3 { --cols: 3; }
+.rules-cols-4 { --cols: 4; }
+.rules-add { display: grid; gap: var(--space-sm); align-items: end; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .rules-add { grid-template-columns: 1fr auto; } .rules-add .field { margin-bottom: 0; } }
+input[type="number"] { min-height: var(--space-xxl); }
+.rules textarea, .rules-audit-tools input { min-height: var(--space-xxl); }
+.rules select, .rules input { min-height: var(--space-xxl); }
+.rules input[type="checkbox"] { min-height: 0; }
+.rules .check { min-height: var(--space-xxl); align-items: center; }
+.rules .rules-checks__item { align-items: center; }
+
+/* ---- Tie-break order --------------------------------------------------------- */
+.rules-order { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+.rules-order__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--color-white); border: 1px solid var(--color-grey-200); border-radius: var(--radius-md); }
+.rules-order__pos { display: inline-flex; align-items: center; justify-content: center; width: var(--space-lg); height: var(--space-lg); border-radius: var(--radius-lg); background: var(--color-tint-primary-blue-1); color: var(--color-grey-900); font-weight: var(--font-weight-bold); }
+.rules-order__label { flex: 1 1 160px; font-weight: var(--font-weight-semibold); }
+
+/* ---- Custom rules --------------------------------------------------------------- */
+.rules-custom { padding: var(--space-md); background: var(--color-white); border: 1px solid var(--color-grey-200); border-radius: var(--radius-md); }
+.rules-custom > * + * { margin-top: var(--space-sm); }
+.rules-custom p { margin-bottom: 0; }
+
+/* ---- Plain-language summary -------------------------------------------------------- */
+.rules-summary { margin-top: var(--space-md); }
+.rules-summary__item { background: var(--color-grey-50); border: 1px solid var(--color-grey-200); border-radius: var(--radius-md); padding: var(--space-md); min-width: 0; }
+.rules-summary__item h4 { margin-bottom: var(--space-sm); }
+.rules-summary__item ul { margin: 0; padding-left: var(--space-lg); }
+.rules-summary__item li + li { margin-top: var(--space-xs); }
+.rules-list { margin: var(--space-xs) 0 0; padding-left: var(--space-lg); }
+.rules-list li + li { margin-top: var(--space-xs); }
+.rules-catalog__outcome { padding: var(--space-xs) 0; }
+.rules-section { margin-top: var(--space-md); }
+.rules-meta { margin-bottom: 0; }
+.rules-meta dd { overflow-wrap: anywhere; }
+
+/* ---- Sticky save bar ---------------------------------------------------------------- */
+.rules-savebar { border-radius: var(--radius-md); }
+
+/* ---- Votes ----------------------------------------------------------------------------- */
+.rules-progress p { margin-bottom: var(--space-xs); }
+.rules-meter { display: block; width: 100%; height: var(--space-sm); margin-bottom: var(--space-sm); accent-color: var(--color-primary-blue-dark); }
+.rules-vote textarea { width: 100%; }
+.rules-version--active td { background: var(--color-tint-primary-blue-1); font-weight: var(--font-weight-semibold); }
+
+/* ---- Committee cases --------------------------------------------------------------------- */
+.rules-cases { display: grid; gap: var(--space-md); }
+.rules-cases > li + li { margin-top: 0; }
+.rules-case { min-width: 0; }
+.rules-case > * + * { margin-top: var(--space-md); }
+.rules-case .card__title { margin-bottom: var(--space-xs); }
+.rules-compare { margin-top: var(--space-md); }
+.rules-compare__col { padding: var(--space-md); border: 1px solid var(--color-grey-200); border-radius: var(--radius-md); background: var(--color-grey-50); min-width: 0; }
+.rules-compare__col--ruling { background: var(--color-tint-primary-blue-1); border-color: var(--color-tint-primary-blue-2); color: var(--color-grey-900); }
+.rules-compare__col h4 { margin-bottom: var(--space-xs); }
+.rules-compare__col p { margin-bottom: var(--space-xs); }
+.rules-filter { max-width: 480px; }
+.rules-timeline { list-style: none; margin: 0; padding: 0 0 0 var(--space-md); border-left: 2px solid var(--color-grey-200); }
+.rules-timeline li { padding-bottom: var(--space-sm); }
+
+/* ---- Audit ------------------------------------------------------------------------------------ */
+.rules-audit-tools { display: grid; gap: var(--space-sm); align-items: end; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .rules-audit-tools { grid-template-columns: 1fr auto; } .rules-audit-tools .field { margin-bottom: 0; } }

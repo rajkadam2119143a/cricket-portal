@@ -1,0 +1,1 @@
+function r(t){const n=Math.max(0,Math.trunc(t));return`${Math.floor(n/6)}.${n%6}`}function u(t,n){return n>0?t*6/n:null}function o(t,n){return n>0?t*100/n:null}function e(t,n){return n>0?t*6/n:null}export{e,r as o,u as r,o as s};

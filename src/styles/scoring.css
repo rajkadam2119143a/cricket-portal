@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Scorekeeper console. Tokens and app.css classes only (TGIT UI Design System
+   v2.1): no hardcoded colours, fonts, spacing or shadows. Touch targets are
+   at least --space-xxl (48px); pad buttons are --space-xxxl (64px).
+   ========================================================================== */
+
+.scoring-page { min-width: 0; }
+.scoring-page .card + .card { margin-top: 0; }
+
+/* ---- Pad additions ---- */
+.pad-btn--span2 { grid-column: span 2; }
+.pad-btn__row { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.console__pad > * { min-width: 0; }
+.pad-btn--extra[aria-pressed="true"] { background: var(--color-primary-blue); border-color: var(--color-primary-blue); border-style: solid; }
+.pad-btn--extra[aria-pressed="true"] small { color: var(--color-grey-900); }
+.pad-btn:focus-visible, .choice:focus-visible { outline: 3px solid var(--color-primary-blue-dark); outline-offset: 2px; }
+
+/* ---- Single-select choice buttons (sheets, pickers) ---- */
+.choice-set { border: 0; padding: 0; margin: 0; background: transparent; min-width: 0; }
+.choice-set legend { padding: 0; margin-bottom: var(--space-xs); font-size: var(--font-size-body-small); line-height: var(--line-height-body-small); font-weight: var(--font-weight-semibold); }
+.choice-set__hint { margin: 0 0 var(--space-sm); }
+.choice-grid { display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-xxxl) + var(--space-md)), 1fr)); }
+.choice-grid--wide { grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-xxxl) * 2 + var(--space-md)), 1fr)); }
+.choice { min-height: var(--space-xxl); padding: var(--space-xs) var(--space-sm); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; text-align: center; background: var(--color-white); color: var(--color-grey-900); border: 2px solid var(--color-grey-300); border-radius: var(--radius-md); font-size: var(--font-size-body); line-height: var(--line-height-body); font-weight: var(--font-weight-semibold); cursor: pointer; overflow-wrap: anywhere; }
+.choice:hover:not(:disabled) { border-color: var(--color-primary-blue-dark); }
+.choice__label { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); }
+.choice__hint { font-size: var(--font-size-caption); line-height: var(--line-height-caption); font-weight: var(--font-weight-regular); color: var(--color-grey-600); }
+.choice[aria-pressed="true"] { background: var(--color-primary-blue); border-color: var(--color-primary-blue-dark); }
+.choice[aria-pressed="true"] .choice__hint { color: var(--color-grey-900); }
+.choice:disabled { background: var(--color-grey-50); border-color: var(--color-grey-200); color: var(--color-grey-600); cursor: not-allowed; }
+.choice--row { width: 100%; align-items: flex-start; text-align: left; font-weight: var(--font-weight-regular); }
+
+/* ---- Playing XI checklist ---- */
+.xi-list { display: grid; gap: var(--space-xs); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .xi-list { grid-template-columns: repeat(2, 1fr); } }
+.xi-row { align-items: center; min-height: var(--space-xxl); padding: 0 var(--space-sm); background: var(--color-white); border: 1px solid var(--color-grey-200); border-radius: var(--radius-md); cursor: pointer; }
+.xi-row input { width: var(--space-lg); height: var(--space-lg); margin: 0; }
+.xi-row:has(input:checked) { background: var(--color-tint-primary-blue-1); border-color: var(--color-primary-blue-dark); }
+
+/* ---- Review summaries and lists ---- */
+.summary-list { margin: 0; padding-left: var(--space-lg); }
+.summary-list li + li { margin-top: var(--space-xs); }
+.event-list { max-height: calc(var(--space-xxxl) * 5); overflow-y: auto; }
+
+/* ---- Bottom bar ---- */
+.scoring-bar { z-index: 40; }
+.scoring-page { padding-bottom: var(--space-md); }

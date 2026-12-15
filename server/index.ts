@@ -1,0 +1,37 @@
+import { getSessionUser } from "./auth";
+import { ApiError, assertSameOrigin, errorResponse, json, type Route } from "./http";
+import { authRoutes } from "./routesAuth";
+import { lifecycleRoutes } from "./lifecycle";
+import { matchRoutes } from "./routesMatch";
+import { publicRoutes } from "./routesPublic";
+import { tournamentRoutes } from "./routesTournament";
+import { storageMode } from "./storage";
+
+const routes: Route[] = [...authRoutes, ...publicRoutes, ...tournamentRoutes, ...lifecycleRoutes, ...matchRoutes];
+
+/** Single entry point for every /api/* request (one Vercel Function, framework-agnostic). */
+export async function handle(req: Request): Promise<Response> {
+  try {
+    const url = new URL(req.url);
+    const path = url.pathname.replace(/^\/api/, "").replace(/\/+$/, "") || "/";
+    if (path === "/health") return json({ ok: true, storage: storageMode() });
+    const method = req.method.toUpperCase();
+    const methodOk = routes.filter((r) => r.method === method);
+    for (const r of methodOk) {
+      const m = r.re.exec(path);
+      if (!m) continue;
+      const params: Record<string, string> = {};
+      r.keys.forEach((k, i) => (params[k] = decodeURIComponent(m[i + 1])));
+      const isCron = path.startsWith("/cron/");
+      if (method !== "GET" && method !== "HEAD" && !isCron) assertSameOrigin(req);
+      const user = await getSessionUser(req);
+      const out = await r.handler({ req, url, params, user });
+      return out instanceof Response ? out : json(out);
+    }
+    const otherMethod = routes.some((r) => r.method !== method && r.re.test(path));
+    if (otherMethod) throw new ApiError(405, "METHOD_NOT_ALLOWED", "That method is not supported here.");
+    throw new ApiError(404, "NOT_FOUND", "That API route does not exist.");
+  } catch (e) {
+    return errorResponse(e);
+  }
+}

@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Public (spectator) pages. Tokens and base.css / app.css classes only.
+   ========================================================================== */
+
+/* Responsive card grid; a single column on phones. */
+.pub-grid { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .pub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .pub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pub-grid > .card + .card { margin-top: 0; }
+.pub-grid > .card { min-width: 0; overflow-wrap: anywhere; }
+
+/* Filter rows: the form fields already carry their own bottom margin. */
+.pub-filters { margin-bottom: var(--space-sm); }
+.pub-filters .field { margin-bottom: 0; }
+
+/* A whole card that is a link. */
+.pub-card { display: flex; flex-direction: column; gap: var(--space-sm); min-height: var(--space-xxl); }
+.pub-card:focus-visible { outline-offset: var(--space-xs); }
+.pub-card__more { margin-top: auto; display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--space-xl); font-weight: var(--font-weight-semibold); color: var(--color-primary-blue-dark); font-size: var(--font-size-body-small); line-height: var(--line-height-body-small); }
+
+/* Mini live score. */
+.pub-mini { display: grid; gap: var(--space-xs); }
+.pub-mini__score { margin: 0; font-size: var(--font-size-h4); line-height: var(--line-height-h4); font-weight: var(--font-weight-semibold); }
+.pub-total { font-size: var(--font-size-h3); line-height: var(--line-height-h3); }
+
+/* Standings form chips. */
+.pub-form { display: inline-flex; gap: var(--space-xs); flex-wrap: wrap; }
+
+/* Squad list. */
+.pub-player { display: flex; gap: var(--space-sm); align-items: flex-start; }
+.pub-player__no { flex: none; min-width: var(--space-xl); color: var(--color-grey-600); }
+
+/* Key / value lists: stacked on phones, two columns on wider screens. */
+.pub-kv { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.pub-kv dt { margin-top: var(--space-sm); font-size: var(--font-size-body-small); line-height: var(--line-height-body-small); overflow-wrap: anywhere; }
+.pub-kv dd { overflow-wrap: anywhere; }
+@media (min-width: 720px) {
+  .pub-kv { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-xs) var(--space-md); }
+  .pub-kv dt { margin-top: 0; font-size: var(--font-size-body); line-height: var(--line-height-body); }
+}
+
+/* Calculated result next to the committee ruling. */
+.pub-versus { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .pub-versus { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pub-versus > .card + .card { margin-top: 0; }
+
+/* Text buttons inside notices still need a comfortable touch target. */
+.alert .btn-link { min-height: var(--space-xxl); }
+
+/* Tables sit inside a scroll wrapper so the page itself never scrolls sideways. */
+.table-wrap { max-width: 100%; }

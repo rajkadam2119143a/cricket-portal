@@ -1,0 +1,35 @@
+{
+  "name": "cricket-portal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Underarm Cricket Tournament Portal - React (Vite) + Vercel Functions + Vercel Blob (no database)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:design": "node C:/wamp64/www/agent/design-system/check.mjs src",
+    "seed": "tsx scripts/seed.mts",
+    "blob:smoke": "tsx scripts/blob-smoke.mts"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "jose": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  }
+}
