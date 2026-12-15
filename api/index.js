@@ -191,16 +191,16 @@ function getNamedCurve(alg) {
 }
 function checkUsage(key2, usages) {
   if (usages.length && !usages.some((expected) => key2.usages.includes(expected))) {
-    let msg = "CryptoKey does not support this operation, its usages must include ";
+    let msg2 = "CryptoKey does not support this operation, its usages must include ";
     if (usages.length > 2) {
       const last = usages.pop();
-      msg += `one of ${usages.join(", ")}, or ${last}.`;
+      msg2 += `one of ${usages.join(", ")}, or ${last}.`;
     } else if (usages.length === 2) {
-      msg += `one of ${usages[0]} or ${usages[1]}.`;
+      msg2 += `one of ${usages[0]} or ${usages[1]}.`;
     } else {
-      msg += `${usages[0]}.`;
+      msg2 += `${usages[0]}.`;
     }
-    throw new TypeError(msg);
+    throw new TypeError(msg2);
   }
 }
 function checkSigCryptoKey(key2, alg, ...usages) {
@@ -271,26 +271,26 @@ var init_crypto_key = __esm({
 });
 
 // node_modules/jose/dist/node/esm/lib/invalid_key_input.js
-function message(msg, actual, ...types4) {
+function message(msg2, actual, ...types4) {
   types4 = types4.filter(Boolean);
   if (types4.length > 2) {
     const last = types4.pop();
-    msg += `one of type ${types4.join(", ")}, or ${last}.`;
+    msg2 += `one of type ${types4.join(", ")}, or ${last}.`;
   } else if (types4.length === 2) {
-    msg += `one of type ${types4[0]} or ${types4[1]}.`;
+    msg2 += `one of type ${types4[0]} or ${types4[1]}.`;
   } else {
-    msg += `of type ${types4[0]}.`;
+    msg2 += `of type ${types4[0]}.`;
   }
   if (actual == null) {
-    msg += ` Received ${actual}`;
+    msg2 += ` Received ${actual}`;
   } else if (typeof actual === "function" && actual.name) {
-    msg += ` Received function ${actual.name}`;
+    msg2 += ` Received function ${actual.name}`;
   } else if (typeof actual === "object" && actual != null) {
     if (actual.constructor?.name) {
-      msg += ` Received an instance of ${actual.constructor.name}`;
+      msg2 += ` Received an instance of ${actual.constructor.name}`;
     }
   }
-  return msg;
+  return msg2;
 }
 function withAlg(alg, actual, ...types4) {
   return message(`Key for the ${alg} algorithm must be `, actual, ...types4);
@@ -28498,16 +28498,16 @@ var require_crypto_key = __commonJS({
     }
     function checkUsage2(key2, usages) {
       if (usages.length && !usages.some((expected) => key2.usages.includes(expected))) {
-        let msg = "CryptoKey does not support this operation, its usages must include ";
+        let msg2 = "CryptoKey does not support this operation, its usages must include ";
         if (usages.length > 2) {
           const last = usages.pop();
-          msg += `one of ${usages.join(", ")}, or ${last}.`;
+          msg2 += `one of ${usages.join(", ")}, or ${last}.`;
         } else if (usages.length === 2) {
-          msg += `one of ${usages[0]} or ${usages[1]}.`;
+          msg2 += `one of ${usages[0]} or ${usages[1]}.`;
         } else {
-          msg += `${usages[0]}.`;
+          msg2 += `${usages[0]}.`;
         }
-        throw new TypeError(msg);
+        throw new TypeError(msg2);
       }
     }
     function checkSigCryptoKey2(key2, alg, ...usages) {
@@ -28639,26 +28639,26 @@ var require_invalid_key_input = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.withAlg = withAlg2;
-    function message2(msg, actual, ...types4) {
+    function message2(msg2, actual, ...types4) {
       types4 = types4.filter(Boolean);
       if (types4.length > 2) {
         const last = types4.pop();
-        msg += `one of type ${types4.join(", ")}, or ${last}.`;
+        msg2 += `one of type ${types4.join(", ")}, or ${last}.`;
       } else if (types4.length === 2) {
-        msg += `one of type ${types4[0]} or ${types4[1]}.`;
+        msg2 += `one of type ${types4[0]} or ${types4[1]}.`;
       } else {
-        msg += `of type ${types4[0]}.`;
+        msg2 += `of type ${types4[0]}.`;
       }
       if (actual == null) {
-        msg += ` Received ${actual}`;
+        msg2 += ` Received ${actual}`;
       } else if (typeof actual === "function" && actual.name) {
-        msg += ` Received function ${actual.name}`;
+        msg2 += ` Received function ${actual.name}`;
       } else if (typeof actual === "object" && actual != null) {
         if (actual.constructor?.name) {
-          msg += ` Received an instance of ${actual.constructor.name}`;
+          msg2 += ` Received an instance of ${actual.constructor.name}`;
         }
       }
-      return msg;
+      return msg2;
     }
     exports2.default = (actual, ...types4) => {
       return message2("Key must be ", actual, ...types4);
@@ -53736,8 +53736,9 @@ async function writeJson(p, data, opts = {}) {
     return { etag: r.etag ?? null };
   } catch (e) {
     const name = e?.name ?? "";
-    const msg = e?.message ?? "";
-    if (name === "BlobPreconditionFailedError" || /precondition|already exists/i.test(msg)) throw new ConflictError();
+    const msg2 = e?.message ?? "";
+    if (name === "BlobPreconditionFailedError" || /precondition|already exists/i.test(msg2))
+      throw new ConflictError(`The document was changed by someone else. [${p}: ${opts.createOnly ? "create-only" : opts.ifMatch ? "if-match " + opts.ifMatch : "overwrite"} -> ${name}: ${msg2.split("\n")[0].slice(0, 160)}]`);
     throw e;
   }
 }
@@ -57587,6 +57588,68 @@ var init_routesPublic = __esm({
   }
 });
 
+// server/selftest.ts
+var msg, selftestRoutes;
+var init_selftest = __esm({
+  "server/selftest.ts"() {
+    "use strict";
+    init_dist();
+    init_http();
+    init_perm();
+    init_storage();
+    msg = (e) => e instanceof Error ? `${e.name}: ${e.message.split("\n")[0].slice(0, 220)}` : String(e);
+    selftestRoutes = [
+      route("GET", "/admin/storage-check", async ({ user }) => {
+        requireRole(user, "admin");
+        const steps = [];
+        const run = async (step, fn, detail) => {
+          try {
+            const r = await fn();
+            steps.push({ step, ok: true, detail: detail?.(r) });
+            return r;
+          } catch (e) {
+            steps.push({ step, ok: false, detail: msg(e) });
+            return void 0;
+          }
+        };
+        const mode = storageMode();
+        const doc = `_selftest/${Date.now()}.json`;
+        const created = await run("create-only write of a new document", () => writeJson(doc, { n: 1, version: 1 }, { createOnly: true }), (r) => `etag from write: ${r.etag}`);
+        await run("a second create-only write is refused (ConflictError expected)", async () => {
+          try {
+            await writeJson(doc, { n: 9 }, { createOnly: true });
+          } catch (e) {
+            if (e instanceof ConflictError) return "refused as expected";
+            throw e;
+          }
+          throw new Error("It overwrote the document instead of refusing.");
+        });
+        const read = await run("read the document back", () => readJson(doc), (r) => r ? `n=${r.data.n}, etag from read: ${r.etag}` : "NOT FOUND (read returned null)");
+        if (created && read) await run("write and read etags are identical", async () => {
+          if (created.etag !== read.etag) throw new Error(`write etag ${created.etag} != read etag ${read.etag}`);
+          return "same";
+        });
+        if (read) {
+          const second = await run("conditional overwrite using the etag from the read", () => writeJson(doc, { n: 2, version: 2 }, { ifMatch: read.etag }), (r) => `new etag: ${r.etag}`);
+          if (second) await run("conditional overwrite using the etag returned by the previous write", () => writeJson(doc, { n: 3, version: 3 }, { ifMatch: second.etag }));
+        }
+        const raw = `${key("_selftest")}/raw-${Date.now()}.json`;
+        await run("raw SDK: put then get a private blob", async () => {
+          const p = await put(raw, "{}", { access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true });
+          const g = await get(raw, { access: "private", useCache: false });
+          return { putEtag: p.etag, getEtag: g && g.statusCode === 200 ? g.blob.etag : null };
+        }, (r) => `put etag ${r.putEtag} | get etag ${r.getEtag}`);
+        await run("clean up the test documents", async () => {
+          await deleteKeys(await listKeys("_selftest/"));
+          await del(raw).catch(() => void 0);
+        });
+        const ok = steps.every((s) => s.ok);
+        return json2({ ok, storage: mode, steps });
+      })
+    ];
+  }
+});
+
 // server/index.ts
 var index_exports = {};
 __export(index_exports, {
@@ -57636,9 +57699,10 @@ var init_index = __esm({
     init_lifecycle();
     init_routesMatch();
     init_routesPublic();
+    init_selftest();
     init_routesTournament();
     init_storage();
-    routes = [...authRoutes, ...publicRoutes, ...tournamentRoutes, ...lifecycleRoutes, ...matchRoutes];
+    routes = [...authRoutes, ...publicRoutes, ...tournamentRoutes, ...lifecycleRoutes, ...matchRoutes, ...selftestRoutes];
   }
 });
 
@@ -57689,10 +57753,10 @@ async function handler(req, res) {
     } catch (e) {
       loaded = void 0;
       console.error("api failed to load", e);
-      const msg = e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "unknown";
+      const msg2 = e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "unknown";
       res.statusCode = 500;
       res.setHeader("content-type", "application/json");
-      res.end(JSON.stringify({ code: "LOAD_FAILED", message: "The API failed to start: " + msg }));
+      res.end(JSON.stringify({ code: "LOAD_FAILED", message: "The API failed to start: " + msg2 }));
       return;
     }
     const response = await handle2(request);

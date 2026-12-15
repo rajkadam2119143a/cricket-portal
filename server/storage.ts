@@ -117,7 +117,8 @@ export async function writeJson(p: string, data: unknown, opts: WriteOpts = {}):
   } catch (e) {
     const name = (e as Error)?.name ?? "";
     const msg = (e as Error)?.message ?? "";
-    if (name === "BlobPreconditionFailedError" || /precondition|already exists/i.test(msg)) throw new ConflictError();
+    if (name === "BlobPreconditionFailedError" || /precondition|already exists/i.test(msg))
+      throw new ConflictError(`The document was changed by someone else. [${p}: ${opts.createOnly ? "create-only" : opts.ifMatch ? "if-match " + opts.ifMatch : "overwrite"} -> ${name}: ${msg.split("\n")[0].slice(0, 160)}]`);
     throw e;
   }
 }

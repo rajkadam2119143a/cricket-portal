@@ -4,10 +4,11 @@ import { authRoutes } from "./routesAuth";
 import { lifecycleRoutes } from "./lifecycle";
 import { matchRoutes } from "./routesMatch";
 import { publicRoutes } from "./routesPublic";
+import { selftestRoutes } from "./selftest";
 import { tournamentRoutes } from "./routesTournament";
 import { storageMode } from "./storage";
 
-const routes: Route[] = [...authRoutes, ...publicRoutes, ...tournamentRoutes, ...lifecycleRoutes, ...matchRoutes];
+const routes: Route[] = [...authRoutes, ...publicRoutes, ...tournamentRoutes, ...lifecycleRoutes, ...matchRoutes, ...selftestRoutes];
 
 /** Single entry point for every /api/* request (one Vercel Function, framework-agnostic). */
 export async function handle(req: Request): Promise<Response> {
