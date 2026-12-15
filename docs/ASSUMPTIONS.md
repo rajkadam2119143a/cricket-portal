@@ -28,7 +28,7 @@ the ruleset it was played under**, and standings use each match's own rules, so 
 
 ## Decisions on the architecture
 
-- **React (Vite SPA) + one Vercel Function** (`api/[...path].ts`) instead of Next.js — as you asked for plain React. One function keeps you far
+- **React (Vite SPA) + one Vercel Function** (`api/index.ts`) instead of Next.js — as you asked for plain React. One function keeps you far
   inside plan function limits.
 - **Authentication** is built in (email + password, scrypt, signed `HttpOnly` cookie) rather than Auth.js/an external IdP, so the app deploys with
   no extra service. It has no email-based password reset or MFA; swap in an IdP if you need them (all permission checks go through `server/perm.ts`).

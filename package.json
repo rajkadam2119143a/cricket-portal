@@ -13,7 +13,7 @@
     "seed": "tsx scripts/seed.mts",
     "blob:smoke": "tsx scripts/blob-smoke.mts"
   },
-  "engines": { "node": ">=20" },
+  "engines": { "node": "22.x" },
   "dependencies": {
     "@vercel/blob": "^2.9.0",
     "jose": "^6.3.1",

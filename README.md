@@ -12,7 +12,7 @@ src/            React app (pages, components) + shared pure code
   lib/engine/     scoring engine, rules, standings/NRR, awards, placements, committee logic (pure, unit-tested)
   lib/domain.ts   persisted document types
 server/         API implementation (framework-agnostic: Request -> Response)
-api/[...path].ts  the single Vercel Function that serves every /api/* route
+api/index.ts  the single Vercel Function that serves every /api/* route
 tests/          86 automated tests (engine + a full API lifecycle test)
 scripts/        seed.mts (local demo data), blob-smoke.mts (verify your real Blob store)
 docs/           ASSUMPTIONS.md (ambiguities, defaults, limitations), UI-CONTRACT.md
