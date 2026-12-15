@@ -14,7 +14,17 @@ export async function handle(req: Request): Promise<Response> {
   try {
     const url = new URL(req.url);
     const path = url.pathname.replace(/^\/api/, "").replace(/\/+$/, "") || "/";
-    if (path === "/health") return json({ ok: true, storage: storageMode() });
+    if (path === "/health") {
+      // Configuration check only (booleans, never values) so a bad deployment is diagnosable from the browser.
+      const sessionSecret = (process.env.SESSION_SECRET || "").length >= 32;
+      const adminBootstrap = !!(process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD);
+      try {
+        const storage = storageMode();
+        return json({ ok: sessionSecret, storage, sessionSecret, adminBootstrap, ...(sessionSecret ? {} : { problem: "SESSION_SECRET is missing or shorter than 32 characters." }) }, sessionSecret ? 200 : 503);
+      } catch (e) {
+        return json({ ok: false, problem: e instanceof Error ? e.message : "Storage is not configured.", sessionSecret, adminBootstrap }, 503);
+      }
+    }
     const method = req.method.toUpperCase();
     const methodOk = routes.filter((r) => r.method === method);
     for (const r of methodOk) {

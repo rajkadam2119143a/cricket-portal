@@ -4,7 +4,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 type Handle = (req: Request) => Promise<Response>;
 let loaded: Promise<Handle> | undefined;
 function loadHandle(): Promise<Handle> {
-  loaded ||= import("../server/index").then((m) => m.handle);
+  loaded ||= import("./index").then((m) => m.handle);
   return loaded;
 }
 

@@ -15,6 +15,6 @@
     "baseUrl": ".",
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "server", "api", "tests", "vite.config.mts", "vitest.config.mts"],
+  "include": ["src", "server", "tests", "vite.config.mts", "vitest.config.mts"],
   "exclude": ["node_modules"]
 }

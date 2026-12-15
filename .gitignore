@@ -8,3 +8,6 @@ out
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+
+# build output
+dist

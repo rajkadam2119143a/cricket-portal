@@ -1,8 +1,7 @@
-// Local check of the Vercel entry: emulates the /api/:path* -> /api/index?__p= rewrite and calls the (req,res) handler.
+// Local check of the BUNDLED Vercel entry (api/index.js): emulates the /api/:path* -> /api/index?__p= rewrite and calls the (req,res) handler.
 import http from "node:http";
-import * as mod from "../api/index";
-const m: any = mod;
-const handler: (req: http.IncomingMessage, res: http.ServerResponse) => void = m.default?.default ?? m.default;
+import { createRequire } from "node:module";
+const handler: (req: http.IncomingMessage, res: http.ServerResponse) => void = createRequire(import.meta.url)("../api/index.js");
 
 process.env.PORTAL_LOCAL_STORAGE = "1";
 process.env.ADMIN_EMAIL ||= "admin@example.com";
